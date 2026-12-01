@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Codex-style desktop layer (loaded last; overrides legacy/replica/unslop).
+   Tokens come from the approved Ardot design "研辩台 · Codex 桌面风格 UI 设计稿".
+   ========================================================================== */
+
+/* ---------- A. Tokens: gray-only system, black primary action ---------- */
+.app-shell.unslop-workspace {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --raised: #f4f4f2;
+  --ink: #262626;
+  --text: #3a3a37;
+  --secondary-text: #5c5c58;
+  --muted: #8a8a86;
+  --faint: #9a9a96;
+  --line: #e8e8e6;
+  --strong-line: #d6d6d4;
+  --card-line: #e0e0de;
+  --accent: #262626;
+  --accent-ink: #262626;
+  --accent-soft: #f0f0ee;
+  --accent-line: #d6d6d4;
+  --nav-bg: #f0f0ef;
+  --nav-hover: #e8e8e6;
+  --nav-selected: #e4e4e2;
+  --panel-bg: #fafaf9;
+  --ok: #3d6b52;
+  --ok-bg: #e3ede6;
+  --del: #a05c5c;
+  --ui-font: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--canvas);
+}
+.app-shell.unslop-workspace :is(button, a, input, select):focus-visible { outline: 2px solid #262626; outline-offset: 2px; }
+.app-shell.unslop-workspace svg { stroke-width: 1.6; }
+.app-shell.unslop-workspace :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  border-color: var(--strong-line); border-radius: 7px; font-size: 12.5px; color: var(--ink); background: #fff;
+}
+.app-shell.unslop-workspace :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):focus-visible { border-color: #262626; outline: none; }
+
+/* ---------- B. Shared buttons ---------- */
+.app-shell.unslop-workspace :is(.soft-button, .ghost-button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 30px; padding: 0 12px; border: 1px solid var(--strong-line); border-radius: 7px;
+  background: #fff; color: var(--secondary-text); font-size: 12px; line-height: 1; font-weight: 400; white-space: nowrap;
+}
+.app-shell.unslop-workspace :is(.soft-button, .ghost-button):hover:not(:disabled) { background: var(--raised); border-color: #c9c9c7; color: var(--ink); }
+.app-shell.unslop-workspace .primary-button,
+.app-shell.unslop-workspace :is(.rep-blue-button, .rep-purple-button, .rep-teal-button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 30px; padding: 0 14px; border: 1px solid #262626; border-radius: 7px;
+  background: #262626; color: #fff; font-size: 12.5px; line-height: 1; font-weight: 500; white-space: nowrap; box-shadow: none;
+}
+.app-shell.unslop-workspace .primary-button:hover:not(:disabled),
+.app-shell.unslop-workspace :is(.rep-blue-button, .rep-purple-button, .rep-teal-button):hover:not(:disabled) { background: #000; border-color: #000; }
+.app-shell.unslop-workspace :is(.primary-button, .rep-blue-button, .rep-purple-button, .rep-teal-button, .soft-button, .ghost-button) svg { width: 15px; height: 15px; }
+.app-shell.unslop-workspace .accept-btn { background: #262626; border-color: #262626; color: #fff; font-weight: 500; }
+.app-shell.unslop-workspace .accept-btn:hover:not(:disabled) { background: #000; border-color: #000; }
+.app-shell.unslop-workspace .reject-btn { background: #fff; border-color: var(--strong-line); color: var(--secondary-text); }
+.app-shell.unslop-workspace .reject-btn:hover:not(:disabled) { background: var(--raised); border-color: #c9c9c7; color: var(--ink); }
+.app-shell.unslop-workspace .icon-button { width: 26px; min-width: 26px; height: 26px; padding: 0; border-radius: 6px; color: var(--muted); }
+.app-shell.unslop-workspace .icon-button:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); }
+
+/* ---------- C. App shell: nav visible on every screen ---------- */
+.app-shell.unslop-workspace { display: block; height: auto; min-height: 100dvh; max-width: none; padding: 0; margin: 0; overflow: visible; }
+.app-shell.unslop-workspace.replica-workbench { display: block; height: 100dvh; min-height: 0; overflow: hidden; }
+
+.app-shell.unslop-workspace .rep-nav {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 35; display: flex; flex-direction: column;
+  width: 236px; padding: 12px 12px 10px; background: var(--nav-bg); border-right: 1px solid #e3e3e1; color: var(--secondary-text);
+}
+.app-shell.unslop-workspace.replica-workbench .rep-nav { display: flex; }
+.app-shell.unslop-workspace .rep-nav .rep-brand {
+  display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0;
+  height: 38px; min-height: 38px; margin: 0 0 10px; padding: 0 8px; gap: 8px; border: 0; background: transparent; color: var(--ink);
+}
+.app-shell.unslop-workspace .rep-brand > svg { width: 20px; height: 20px; color: var(--ink); stroke-width: 1.8; }
+.app-shell.unslop-workspace .rep-brand > span { display: flex; align-items: baseline; gap: 6px; font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.app-shell.unslop-workspace .rep-brand small { margin: 0; font-size: 10px; line-height: 1.3; font-weight: 400; color: var(--faint); letter-spacing: 0; }
+.app-shell.unslop-workspace .rep-nav-new {
+  display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0; gap: 8px;
+  width: 100%; height: 34px; margin: 0 0 12px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: #262626; color: #fff; font-size: 13px; font-weight: 500;
+}
+.app-shell.unslop-workspace .rep-nav-new:hover:not(:disabled) { background: #000; }
+.app-shell.unslop-workspace .rep-nav-new svg { width: 16px; height: 16px; }
+.app-shell.unslop-workspace .rep-nav nav { flex: 1; min-height: 0; padding: 0 0 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.app-shell.unslop-workspace .rep-nav nav section { margin: 14px 0 0; }
+.app-shell.unslop-workspace .rep-nav nav section.rep-nav-docs { margin-top: 0; }
+.app-shell.unslop-workspace .rep-nav nav h2 {
+  display: flex; align-items: center; gap: 6px; margin: 0 8px 6px; padding: 0;
+  font-size: 11px; line-height: 18px; font-weight: 500; letter-spacing: 0; color: var(--muted);
+}
+.app-shell.unslop-workspace .rep-nav .nav-count { margin: 0; padding: 0 6px; background: var(--nav-selected); border-radius: 9px; color: var(--muted); font-size: 10.5px; line-height: 16px; }
+.app-shell.unslop-workspace .rep-nav-search {
+  display: flex; align-items: center; gap: 6px; height: 28px; margin: 0 4px 6px; padding: 0 8px;
+  border-radius: 6px; background: var(--nav-hover); color: var(--muted);
+}
+.app-shell.unslop-workspace .rep-nav-search:focus-within { background: #fff; box-shadow: 0 0 0 1px var(--strong-line); }
+.app-shell.unslop-workspace .rep-nav-search svg { width: 14px; height: 14px; }
+.app-shell.unslop-workspace .rep-nav-search input { width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 12px; color: var(--ink); outline: none; }
+.app-shell.unslop-workspace .rep-nav-search input:focus-visible { outline: none; }
+.app-shell.unslop-workspace .rep-nav-doc-list { display: flex; flex-direction: column; gap: 1px; max-height: 38vh; overflow-y: auto; scrollbar-width: thin; }
+.app-shell.unslop-workspace .rep-nav-doc { display: flex; align-items: center; gap: 4px; padding-right: 6px; border-radius: 6px; }
+.app-shell.unslop-workspace .rep-nav-doc:hover { background: var(--nav-hover); }
+.app-shell.unslop-workspace .rep-nav-doc > button:first-child {
+  display: flex; align-items: center; flex: 1; min-width: 0; gap: 8px; min-height: 32px; padding: 0 8px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12.5px; text-align: left;
+}
+.app-shell.unslop-workspace .rep-nav-doc > button:first-child span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell.unslop-workspace .rep-nav-doc > button:first-child svg { width: 15px; height: 15px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-nav-doc > button.selected { background: var(--nav-selected); color: var(--ink); font-weight: 500; }
+.app-shell.unslop-workspace .rep-nav-doc > button.selected svg { color: var(--ink); }
+.app-shell.unslop-workspace .rep-nav-doc .agent-task-badge {
+  flex: 0 0 auto; min-height: 20px; padding: 0 6px; border: 0; border-radius: 4px;
+  background: var(--ok-bg); color: var(--ok); font-size: 10px; line-height: 1.3; font-weight: 500;
+}
+.app-shell.unslop-workspace .rep-nav-empty { margin: 0; padding: 6px 8px; font-size: 11.5px; line-height: 1.5; color: var(--faint); }
+.app-shell.unslop-workspace .rep-nav nav > button,
+.app-shell.unslop-workspace .rep-nav nav section > button,
+.app-shell.unslop-workspace .rep-nav .rep-settings {
+  position: relative; display: flex; align-items: center; gap: 9px; width: 100%; min-height: 32px; margin: 0; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text);
+  font-size: 12.5px; line-height: 1.3; font-weight: 400; text-align: left; white-space: nowrap;
+}
+.app-shell.unslop-workspace .rep-nav nav button:hover,
+.app-shell.unslop-workspace .rep-nav .rep-settings:hover { background: var(--nav-hover); color: var(--ink); }
+.app-shell.unslop-workspace .rep-nav nav button.selected { background: var(--nav-selected); color: var(--ink); font-weight: 500; }
+.app-shell.unslop-workspace .rep-nav nav button.selected::before { display: none; }
+.app-shell.unslop-workspace .rep-nav nav button svg,
+.app-shell.unslop-workspace .rep-nav .rep-settings svg { width: 16px; height: 16px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-nav nav button.selected svg { color: var(--ink); }
+.app-shell.unslop-workspace .rep-nav .rep-settings { flex-shrink: 0; min-height: 34px; margin-top: 8px; padding-top: 0; border-top: 1px solid #e3e3e1; border-radius: 0 0 6px 6px; }
+.app-shell.unslop-workspace .rep-nav .rep-settings svg { margin-top: 0; }
+
+/* ---------- D. Header: quiet title bar on every screen ---------- */
+.app-shell.unslop-workspace .rep-main { margin-left: 236px; min-width: 0; display: block; }
+.app-shell.unslop-workspace.replica-workbench .rep-main { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; }
+.app-shell.unslop-workspace .rep-header {
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  height: 52px; min-height: 52px; padding: 0 20px; gap: 16px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.app-shell.unslop-workspace.replica-workbench .rep-header { display: flex; }
+.app-shell.unslop-workspace .rep-breadcrumb { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--faint); }
+.app-shell.unslop-workspace .rep-breadcrumb strong { max-width: 440px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .rep-breadcrumb svg { width: 12px; height: 12px; color: var(--faint); }
+.app-shell.unslop-workspace .rep-global-search {
+  margin-left: auto; width: 240px; max-width: 36%; height: 30px; padding: 0 10px; gap: 7px;
+  border: 1px solid transparent; border-radius: 8px; background: var(--raised); color: var(--muted);
+}
+.app-shell.unslop-workspace .rep-global-search:focus-within { background: #fff; border-color: var(--strong-line); }
+.app-shell.unslop-workspace .rep-global-search svg { width: 14px; height: 14px; }
+.app-shell.unslop-workspace .rep-global-search input { padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 12px; color: var(--ink); }
+.app-shell.unslop-workspace .rep-global-search input:focus-visible { outline: none; }
+.app-shell.unslop-workspace .rep-header-actions { gap: 6px; }
+.app-shell.unslop-workspace .rep-header-actions > span { height: 18px; background: var(--line); }
+.app-shell.unslop-workspace .rep-header-actions > button { width: 30px; height: 30px; border-radius: 6px; color: var(--secondary-text); }
+.app-shell.unslop-workspace .rep-header-actions > button:hover { background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .rep-header-actions .rep-user { width: 30px; height: 30px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .rep-header-actions svg { width: 17px; height: 17px; }
+.app-shell.unslop-workspace .rep-header-actions i { min-width: 14px; height: 14px; right: -3px; top: -2px; padding: 0 3px; border-radius: 7px; background: #262626; color: #fff; font-size: 9.5px; line-height: 14px; }
+
+/* ---------- E. Workbench: fixed app shell with independent panes ---------- */
+.app-shell.unslop-workspace .reference-workbench {
+  display: flex; flex-direction: column; flex: 1; min-height: 0; max-width: none; margin: 0; overflow: hidden; background: #fff;
+}
+.app-shell.unslop-workspace .workspace-welcome { display: grid; flex: 1; min-height: 0; place-items: center; padding: 40px 24px; overflow: auto; background: #fff; }
+
+/* Ribbon -> one compact row */
+.app-shell.unslop-workspace.replica-workbench .rep-ribbon {
+  display: flex; align-items: center; flex-shrink: 0; gap: 12px; min-height: 44px; padding: 0 16px;
+  background: #fff; border: 0; border-bottom: 1px solid var(--line);
+}
+.app-shell.unslop-workspace .rep-editor-menu { display: flex; align-items: center; flex-shrink: 0; gap: 2px; min-height: 0; padding: 0; background: transparent; border: 0; overflow: visible; }
+.app-shell.unslop-workspace .rep-editor-menu > button {
+  min-height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12.5px; line-height: 1; white-space: nowrap;
+}
+.app-shell.unslop-workspace .rep-editor-menu > button:hover:not(:disabled) { background: var(--raised); color: var(--ink); }
+.app-shell.unslop-workspace .rep-editor-menu > button.active { background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+.app-shell.unslop-workspace .rep-editor-menu > button svg { width: 16px; height: 16px; }
+.app-shell.unslop-workspace .rep-ribbon-tools {
+  display: flex; align-items: center; flex: 1; min-width: 0; gap: 6px; min-height: 0; padding: 0; background: transparent; border: 0; overflow-x: auto; scrollbar-width: none;
+}
+.app-shell.unslop-workspace .rep-ribbon-tools::-webkit-scrollbar { display: none; }
+.app-shell.unslop-workspace .rep-ribbon-tools > button,
+.app-shell.unslop-workspace .ribbon-group > button {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; margin: 0; padding: 0 9px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12px; line-height: 1; white-space: nowrap;
+}
+.app-shell.unslop-workspace .rep-ribbon-tools > button:hover:not(:disabled),
+.app-shell.unslop-workspace .ribbon-group > button:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .rep-ribbon-tools svg, .app-shell.unslop-workspace .ribbon-group svg { width: 16px; height: 16px; }
+.app-shell.unslop-workspace .ribbon-group { display: flex; align-items: center; flex-direction: row; gap: 2px; margin: 0; padding: 0; border: 0; background: transparent; }
+.app-shell.unslop-workspace .ribbon-group + .ribbon-group { margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--line); }
+.app-shell.unslop-workspace .ribbon-group small { display: none; }
+.app-shell.unslop-workspace .ribbon-styles button { font-weight: 500; }
+.app-shell.unslop-workspace .ribbon-zoom { min-width: 40px; text-align: center; font-size: 12px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.app-shell.unslop-workspace .ribbon-help { margin: 0; font-size: 12px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-ribbon-end { display: flex; align-items: center; flex-shrink: 0; gap: 10px; margin-left: auto; }
+.app-shell.unslop-workspace .rep-ribbon-search {
+  display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 4px 0 8px;
+  border: 1px solid var(--strong-line); border-radius: 8px; background: #fff; color: var(--muted);
+}
+.app-shell.unslop-workspace .rep-ribbon-search:focus-within { border-color: #262626; }
+.app-shell.unslop-workspace .rep-ribbon-search svg { width: 14px; height: 14px; }
+.app-shell.unslop-workspace .rep-ribbon-search input { width: 110px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 12px; color: var(--ink); outline: none; }
+.app-shell.unslop-workspace .rep-ribbon-search input:focus-visible { outline: none; }
+.app-shell.unslop-workspace .rep-ribbon-search button { min-height: 22px; padding: 0 8px; border: 0; border-radius: 5px; background: var(--accent-soft); color: var(--secondary-text); font-size: 11px; line-height: 1; }
+.app-shell.unslop-workspace .rep-ribbon-search button:hover { background: var(--nav-hover); color: var(--ink); }
+.app-shell.unslop-workspace .rep-ribbon-notice { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Action row */
+.app-shell.unslop-workspace .workspace-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 12px;
+  min-height: 0; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.app-shell.unslop-workspace .crumbs { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 12px; color: var(--secondary-text); }
+.app-shell.unslop-workspace .crumbs strong { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.app-shell.unslop-workspace .status-pill { gap: 6px; font-size: 11.5px; color: var(--muted); }
+.app-shell.unslop-workspace .status-pill i { width: 6px; height: 6px; background: var(--ok); }
+.app-shell.unslop-workspace .status-pill.save-error i, .app-shell.unslop-workspace .status-pill.save-conflict i { background: var(--del); }
+.app-shell.unslop-workspace .draft-indicator { padding: 2px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--secondary-text); font-size: 11px; }
+.app-shell.unslop-workspace .toolbar-actions { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; width: auto; }
+.app-shell.unslop-workspace .toolbar-actions > button { width: auto; flex: 0 0 auto; }
+
+/* Two panes: editor + review (documents live in the nav, outline moved to the review pane) */
+.app-shell.unslop-workspace .workspace-grid,
+.app-shell.unslop-workspace .workspace-grid.review-collapsed {
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: minmax(0, 1fr); align-items: stretch; justify-items: stretch; flex: 1; min-height: 0; gap: 0; overflow: hidden; background: #fff;
+}
+.app-shell.unslop-workspace .workspace-grid.review-collapsed { grid-template-columns: minmax(0, 1fr); }
+.app-shell.unslop-workspace .workspace-grid.review-collapsed > .right-sidebar { display: none; }
+.app-shell.unslop-workspace .workspace-grid > .editor-panel {
+  grid-area: auto; width: auto; max-width: none; min-width: 0; height: auto; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: #fff;
+}
+.app-shell.unslop-workspace .workspace-grid > .right-sidebar {
+  grid-area: auto; width: auto; max-width: none; min-width: 0; height: auto; display: block; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  padding: 14px 14px 20px; background: var(--panel-bg); border-left: 1px solid var(--line); scrollbar-gutter: stable; scrollbar-width: thin;
+}
+
+/* ---------- F. Editor pane ---------- */
+.app-shell.unslop-workspace .editor-head { min-height: 0; padding: 14px 24px 4px; gap: 12px; background: transparent; border: 0; }
+.app-shell.unslop-workspace .document-heading label { display: none; }
+.app-shell.unslop-workspace .document-heading input { min-height: 28px; padding: 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; color: var(--ink); font-size: 15px; line-height: 1.5; font-weight: 600; }
+.app-shell.unslop-workspace .document-heading input:hover:not(:disabled) { border-bottom-color: var(--line); }
+.app-shell.unslop-workspace .document-heading input:focus { border-bottom-color: #262626; }
+.app-shell.unslop-workspace .editor-head .soft-button { min-height: 28px; padding: 0 10px; font-size: 12px; }
+.app-shell.unslop-workspace .active-template { display: flex; align-items: center; gap: 8px; min-height: 0; padding: 0 24px 10px; background: transparent; border: 0; font-size: 11.5px; color: var(--muted); }
+.app-shell.unslop-workspace .active-template .ghost-button { min-height: 22px; padding: 0 6px; border: 0; border-radius: 4px; background: transparent; color: var(--secondary-text); font-size: 11.5px; text-decoration: underline; text-underline-offset: 3px; }
+.app-shell.unslop-workspace .active-template .ghost-button:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .paper-wrap { flex: 1; min-height: 0; padding: 16px 24px 28px; overflow: auto; background: #fff; }
+.app-shell.unslop-workspace .paper { max-width: 820px; padding: 24px 48px 56px; border: 0; background: #fff; box-shadow: none; }
+.app-shell.unslop-workspace .editor-placeholder { color: var(--faint); font-family: var(--ui-font); font-size: 13px; }
+.app-shell.unslop-workspace .formula-bar {
+  display: flex; align-items: center; flex-shrink: 0; gap: 10px; margin: 0 20px 14px; padding: 6px 6px 6px 12px;
+  border: 1px solid var(--strong-line); border-radius: 10px; background: #fff;
+}
+.app-shell.unslop-workspace .formula-bar:focus-within { border-color: #262626; }
+.app-shell.unslop-workspace .formula-label-left { gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.app-shell.unslop-workspace .formula-label-left svg { width: 15px; height: 15px; }
+.app-shell.unslop-workspace .formula-bar input { flex: 1; min-height: 28px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); font-size: 12.5px; }
+.app-shell.unslop-workspace .formula-bar input:focus-visible { outline: none; }
+.app-shell.unslop-workspace .formula-bar .insert-button { min-height: 28px; padding: 0 12px; border-radius: 7px; background: #262626; border-color: #262626; color: #fff; font-size: 12px; font-weight: 500; }
+.app-shell.unslop-workspace .formula-bar .insert-button:hover:not(:disabled) { background: #000; border-color: #000; }
+.app-shell.unslop-workspace .formula-notice { font-size: 11.5px; color: var(--ok); }
+.app-shell.unslop-workspace .format-diff-container { max-height: 280px; margin: 0 20px 14px; overflow: auto; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; }
+
+/* ---------- G. Review pane (outline + revisions) ---------- */
+.app-shell.unslop-workspace .right-sidebar .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 8px; }
+.app-shell.unslop-workspace .right-sidebar .side-head h2 { margin: 0; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .right-sidebar .outline { gap: 1px; max-height: 220px; margin: 0 0 14px; padding: 0 0 10px; overflow-y: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.app-shell.unslop-workspace .outline-item { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; padding-top: 4px; padding-bottom: 4px; padding-right: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12px; line-height: 1.4; text-align: left; }
+.app-shell.unslop-workspace .outline-item:hover:not(:disabled) { background: var(--nav-hover); color: var(--ink); }
+.app-shell.unslop-workspace .outline-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell.unslop-workspace .task-status-error { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
+.app-shell.unslop-workspace .review-progress { padding: 0 2px 10px; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); }
+.app-shell.unslop-workspace .review-progress h2 { display: block; margin: 0; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .review-counts { gap: 4px 12px; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.app-shell.unslop-workspace .assistant-entry { margin: 10px 0 0; }
+.app-shell.unslop-workspace .assistant-entry button { width: 100%; min-height: 0; gap: 8px; padding: 8px 10px; border: 1px dashed var(--strong-line); border-radius: 8px; background: transparent; color: var(--secondary-text); }
+.app-shell.unslop-workspace .assistant-entry button:hover:not(:disabled) { background: #fff; border-color: #c9c9c7; color: var(--ink); }
+.app-shell.unslop-workspace .assistant-entry strong { font-size: 12px; font-weight: 500; }
+.app-shell.unslop-workspace .assistant-entry svg { width: 15px; height: 15px; }
+.app-shell.unslop-workspace .tabs { display: flex; gap: 2px; margin-top: 12px; padding-bottom: 0; border-bottom: 1px solid var(--line); }
+.app-shell.unslop-workspace .tab { min-height: 32px; padding: 6px 10px; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: transparent; color: var(--muted); font-size: 12px; line-height: 1.3; font-weight: 400; }
+.app-shell.unslop-workspace .tab:hover { color: var(--ink); }
+.app-shell.unslop-workspace .tab.active { border-bottom-color: transparent; background: var(--nav-hover); color: var(--ink); font-weight: 500; }
+.app-shell.unslop-workspace .tab span { margin-left: 4px; padding: 0 6px; border-radius: 9px; background: var(--card-line); color: var(--secondary-text); font-size: 10.5px; line-height: 16px; }
+.app-shell.unslop-workspace .tab.active span { background: #262626; color: #fff; }
+.app-shell.unslop-workspace .change-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.app-shell.unslop-workspace .bulk-accept-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 30px; padding: 0 12px; border: 1px solid var(--strong-line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 500; }
+.app-shell.unslop-workspace .bulk-accept-button:hover:not(:disabled) { background: var(--raised); }
+.app-shell.unslop-workspace .bulk-accept-button span { padding: 0 6px; border-radius: 9px; background: var(--accent-soft); color: var(--secondary-text); font-size: 10.5px; line-height: 16px; }
+.app-shell.unslop-workspace .review-empty { margin: 0; padding: 14px 4px; font-size: 12px; line-height: 1.6; color: var(--faint); }
+
+/* Finding card */
+.app-shell.unslop-workspace .change-card { width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; color: var(--ink); box-shadow: none; text-align: left; }
+.app-shell.unslop-workspace .change-card:hover { border-color: #c9c9c7; }
+.app-shell.unslop-workspace .change-card.selected { border-color: #262626; background: #fff; box-shadow: none; }
+.app-shell.unslop-workspace .change-card-content { display: block; width: 100%; padding: 12px 13px 0; border: 0; background: transparent; color: inherit; text-align: inherit; }
+.app-shell.unslop-workspace .change-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.app-shell.unslop-workspace .change-type,
+.app-shell.unslop-workspace .change-type.format, .app-shell.unslop-workspace .change-type.structure, .app-shell.unslop-workspace .change-type.reference, .app-shell.unslop-workspace .change-type.ai {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 4px; background: var(--accent-soft); color: var(--secondary-text); font-size: 10.5px; line-height: 1; font-weight: 500;
+}
+.app-shell.unslop-workspace .change-type.ai { background: var(--ok-bg); color: var(--ok); }
+.app-shell.unslop-workspace .change-anchor { max-width: 46%; overflow: hidden; color: var(--muted); font-size: 10.5px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell.unslop-workspace .change-card strong { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .change-card p { margin: 4px 0 10px; font-size: 12px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.app-shell.unslop-workspace .change-diff { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; padding: 8px 10px; border-radius: 6px; background: var(--panel-bg); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.app-shell.unslop-workspace .change-diff .before { color: var(--del); }
+.app-shell.unslop-workspace .change-diff .after { color: var(--ok); font-weight: 500; }
+.app-shell.unslop-workspace .change-card-actions { justify-content: flex-start; gap: 8px; margin: 0; padding: 10px 13px 12px; border-top: 1px solid #f0f0ee; background: #fff; }
+.app-shell.unslop-workspace .change-card-actions .accept-btn, .app-shell.unslop-workspace .change-card-actions .reject-btn { flex: 0 0 auto; min-height: 28px; padding: 0 12px; border-radius: 7px; font-size: 11.5px; line-height: 1; }
+.app-shell.unslop-workspace .change-card-actions svg { width: 13px; height: 13px; }
+.app-shell.unslop-workspace .resolved-card { min-height: 30px; gap: 8px; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12px; }
+.app-shell.unslop-workspace .resolved-card.accepted, .app-shell.unslop-workspace .resolved-card.rejected { background: transparent; }
+.app-shell.unslop-workspace .resolved-card.accepted { color: var(--secondary-text); }
+.app-shell.unslop-workspace .resolved-card.rejected { color: var(--muted); }
+.app-shell.unslop-workspace .resolved-card:hover { background: var(--nav-hover); color: var(--ink); }
+.app-shell.unslop-workspace .resolved-card.accepted svg { color: var(--ok); }
+.app-shell.unslop-workspace .resolved-card.rejected svg { color: var(--faint); }
+.app-shell.unslop-workspace .resolved-card svg { width: 13px; height: 13px; }
+.app-shell.unslop-workspace .resolved-card small { font-size: 10.5px; color: var(--faint); }
+.app-shell.unslop-workspace .selected-detail { margin-top: 12px; padding: 12px 13px; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; }
+.app-shell.unslop-workspace .selected-detail p { margin: 6px 0 10px; font-size: 12px; line-height: 1.6; color: var(--secondary-text); }
+.app-shell.unslop-workspace .detail-title { font-size: 11px; font-weight: 500; color: var(--muted); }
+.app-shell.unslop-workspace .detail-anchor { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--ink); }
+.app-shell.unslop-workspace .selected-detail .change-diff { margin: 0 0 4px; }
+.app-shell.unslop-workspace .detail-actions { display: flex; gap: 8px; margin-top: 10px; }
+.app-shell.unslop-workspace .detail-actions .accept-btn, .app-shell.unslop-workspace .detail-actions .reject-btn { flex: 1; min-height: 30px; padding: 0 12px; border-radius: 7px; font-size: 12px; line-height: 1; }
+.app-shell.unslop-workspace .judge-note { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--card-line); border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.6; color: var(--secondary-text); }
+.app-shell.unslop-workspace .debate-list .agent-row { gap: 10px; padding: 10px 0; font-size: 12px; }
+.app-shell.unslop-workspace .debate-list .agent-avatar { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--secondary-text); }
+.app-shell.unslop-workspace .debate-list .agent-avatar svg { width: 13px; height: 13px; }
+.app-shell.unslop-workspace .debate-list .agent-name { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.app-shell.unslop-workspace .debate-list p { margin: 3px 0 0; font-size: 12px; line-height: 1.6; color: var(--secondary-text); }
+
+/* ---------- H. Status bar, notices, guide, toast ---------- */
+.app-shell.unslop-workspace .statusbar {
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 12px;
+  min-height: 32px; margin: 0; padding: 0 16px; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 11px; line-height: 1.4;
+}
+.app-shell.unslop-workspace .statusbar > div { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app-shell.unslop-workspace .statusbar button { min-height: 24px; gap: 5px; padding: 0 6px; border: 0; border-radius: 5px; background: transparent; color: var(--secondary-text); font-size: 11px; line-height: 1; white-space: nowrap; }
+.app-shell.unslop-workspace .statusbar button:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); text-decoration: none; }
+.app-shell.unslop-workspace .statusbar svg { width: 13px; height: 13px; }
+.app-shell.unslop-workspace .save-status.save-saved { color: var(--ok); }
+.app-shell.unslop-workspace .save-status.save-error, .app-shell.unslop-workspace .save-status.save-conflict { color: var(--del); }
+.app-shell.unslop-workspace .rep-alert, .app-shell.unslop-workspace .review-alert {
+  margin: 8px 16px; padding: 8px 12px; border: 1px solid var(--card-line); border-radius: 8px; background: var(--panel-bg); color: var(--secondary-text); font-size: 12px; line-height: 1.6;
+}
+.app-shell.unslop-workspace .review-alert.warning, .app-shell.unslop-workspace .rep-alert { border-color: #ead9b5; background: #fff9ec; color: #7a5d22; }
+.app-shell.unslop-workspace .review-alert button { margin-left: 8px; padding: 0 6px; border: 0; border-radius: 4px; background: transparent; color: inherit; font-size: 11.5px; text-decoration: underline; }
+.app-shell.unslop-workspace .guide-reopen { margin: 8px 16px 0; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; text-decoration: underline; text-underline-offset: 3px; }
+.app-shell.unslop-workspace .review-guide { margin: 10px 16px; padding: 12px 14px; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; }
+.app-shell.unslop-workspace .review-guide-head strong { font-size: 13px; }
+.app-shell.unslop-workspace .review-guide-head span, .app-shell.unslop-workspace .review-guide-body p { font-size: 12px; color: var(--secondary-text); }
+.app-shell.unslop-workspace .review-guide-body h3 { font-size: 13px; }
+.app-shell.unslop-workspace .guide-close { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; text-decoration: underline; }
+.app-shell.unslop-workspace .import-notice { margin: 8px 16px; font-size: 12px; color: var(--muted); }
+.app-shell.unslop-workspace .toast { bottom: 48px; padding: 10px 14px; border: 1px solid #262626; border-radius: 8px; background: #262626; color: #fff; font-size: 12.5px; box-shadow: none; }
+
+/* ---------- I. Empty workspace ---------- */
+.app-shell.unslop-workspace .welcome-heading h1 { margin: 0 0 20px; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.app-shell.unslop-workspace .welcome-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; width: 100%; max-width: 880px; }
+.app-shell.unslop-workspace :is(.welcome-manuscript, .welcome-process) { padding: 28px; border: 1px solid var(--card-line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: none; }
+.app-shell.unslop-workspace .welcome-manuscript h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .welcome-manuscript p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--secondary-text); }
+.app-shell.unslop-workspace .welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.app-shell.unslop-workspace .welcome-actions :is(.primary-button, .soft-button) { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 13px; }
+.app-shell.unslop-workspace .welcome-filetypes { margin-top: 14px; font-size: 11.5px; color: var(--faint); }
+.app-shell.unslop-workspace .section-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.app-shell.unslop-workspace .welcome-process ol { margin: 10px 0 0; padding: 0; list-style: none; }
+.app-shell.unslop-workspace .welcome-process li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid #f0f0ee; }
+.app-shell.unslop-workspace .welcome-process li > svg { display: none; }
+.app-shell.unslop-workspace .step-number { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 4px; background: var(--accent-soft); color: var(--muted); font-size: 11px; font-weight: 500; }
+.app-shell.unslop-workspace .welcome-process li h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .welcome-process li p { margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.app-shell.unslop-workspace .example-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: 12px; padding: 0 12px; border: 1px solid var(--strong-line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; }
+.app-shell.unslop-workspace .example-button:hover:not(:disabled) { background: var(--raised); }
+.app-shell.unslop-workspace .welcome-documents { width: 100%; max-width: 880px; margin-top: 16px; }
+.app-shell.unslop-workspace .welcome-documents h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .welcome-document-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; border-bottom: 1px solid #f0f0ee; }
+.app-shell.unslop-workspace .welcome-document-row > button:first-child { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--secondary-text); font-size: 12.5px; }
+.app-shell.unslop-workspace .welcome-document-row > button:first-child:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .workspace-welcome .review-alert { margin: 12px 0 0; max-width: 880px; width: 100%; }
+
+/* ---------- J. Overview and secondary screens: neutralize color ---------- */
+.app-shell.unslop-workspace :is(.rep-dashboard, .rep-upload-page, .rep-analytics, .rep-report) { padding: 28px 36px 40px; max-width: 1200px; margin: 0 auto; background: #fff; }
+.app-shell.unslop-workspace :is(.rep-page-title h1, .rep-overview-heading h1, .rep-report-top h1, .rep-export-title h1) { font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace :is(.rep-page-title p, .rep-overview-heading p) { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.app-shell.unslop-workspace .rep-welcome { min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.app-shell.unslop-workspace .rep-overview-heading :is(.rep-blue-button, .rep-purple-button, .rep-teal-button) { min-height: 32px; padding: 0 12px; border-radius: 8px; }
+.app-shell.unslop-workspace .rep-kpis { margin-top: 24px; border: 1px solid var(--card-line); border-radius: 10px; background: #fff; overflow: hidden; }
+.app-shell.unslop-workspace .rep-kpis > div { padding: 18px 22px; border-color: var(--line); }
+.app-shell.unslop-workspace .rep-kpis h2 { margin: 0 0 10px; font-size: 12px; line-height: 1.5; font-weight: 500; color: var(--secondary-text); }
+.app-shell.unslop-workspace .kpi-icon { width: 24px; height: 24px; background: var(--accent-soft) !important; color: var(--secondary-text) !important; }
+.app-shell.unslop-workspace .kpi-icon svg { width: 14px; height: 14px; }
+.app-shell.unslop-workspace .rep-kpis strong { font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .rep-kpis p { margin: 6px 0 0; font-size: 11.5px; color: var(--faint); }
+.app-shell.unslop-workspace .rep-home-columns { grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 20px; }
+.app-shell.unslop-workspace :is(.rep-publications, .rep-feedback) { border: 1px solid var(--card-line); border-radius: 10px; background: #fff; overflow: hidden; }
+.app-shell.unslop-workspace .rep-section-heading { padding: 16px 20px; }
+.app-shell.unslop-workspace .rep-section-heading h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .rep-section-heading p { margin: 2px 0 0; font-size: 11.5px; color: var(--faint); }
+.app-shell.unslop-workspace .rep-section-heading button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--ink); font-size: 12px; }
+.app-shell.unslop-workspace .rep-section-heading button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-shell.unslop-workspace .rep-tabs { gap: 4px; padding: 0 20px; border-color: var(--line); }
+.app-shell.unslop-workspace .rep-tabs button { min-height: 36px; padding: 8px 2px; margin-right: 12px; border-bottom: 2px solid transparent; color: var(--secondary-text); font-size: 12px; }
+.app-shell.unslop-workspace .rep-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: #262626; }
+.app-shell.unslop-workspace .rep-tabs span { margin-left: 6px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-publication { padding: 14px 20px; border-color: var(--line); }
+.app-shell.unslop-workspace .publication-title { padding-right: 28px; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .publication-menu { top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 6px; color: var(--muted); }
+.app-shell.unslop-workspace .publication-menu:hover { background: var(--accent-soft); color: var(--ink); }
+.app-shell.unslop-workspace .rep-publication > p { margin: 6px 0; font-size: 11.5px; color: var(--faint); }
+.app-shell.unslop-workspace .rep-publication > div { gap: 10px; font-size: 11.5px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-publication > div > button { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-size: 12px; font-weight: 500; }
+.app-shell.unslop-workspace .rep-badge { padding: 2px 8px; border-radius: 6px; font-size: 10.5px; }
+.app-shell.unslop-workspace .rep-badge.success { color: var(--ok); background: var(--ok-bg); }
+.app-shell.unslop-workspace .rep-badge.neutral { color: var(--secondary-text); background: var(--accent-soft); }
+.app-shell.unslop-workspace .rep-badge.warning { color: #7a5d22; background: #fff3d6; }
+.app-shell.unslop-workspace .feedback-avatar { width: 26px; height: 26px; border-radius: 6px; background: #262626; color: #fff; font-size: 12px; }
+.app-shell.unslop-workspace .rep-feedback > article { padding: 14px 20px; gap: 10px; border-color: var(--line); }
+.app-shell.unslop-workspace .rep-feedback article p { font-size: 12px; line-height: 1.6; color: var(--secondary-text); }
+.app-shell.unslop-workspace .rep-all-feedback, .app-shell.unslop-workspace .rep-feedback article button { color: var(--ink); }
+.app-shell.unslop-workspace .rep-alert { display: flex; align-items: center; gap: 8px; margin: 12px 0; padding: 10px 12px; border: 1px solid #ead9b5; border-radius: 8px; background: #fff9ec; color: #7a5d22; font-size: 12px; }
+.app-shell.unslop-workspace .rep-alert button { border: 0; background: transparent; color: inherit; text-decoration: underline; font-size: 12px; }
+.app-shell.unslop-workspace .rep-dropzone { border: 1px dashed #c9c9c7; border-radius: 12px; background: var(--panel-bg); color: var(--ink); }
+.app-shell.unslop-workspace .rep-dropzone.dragging { border-color: #262626; background: var(--raised); }
+.app-shell.unslop-workspace .rep-dropzone h2 { font-size: 15px; font-weight: 600; }
+.app-shell.unslop-workspace .rep-dropzone p, .app-shell.unslop-workspace .rep-dropzone small { font-size: 12px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-process-number { color: var(--faint); }
+.app-shell.unslop-workspace .rep-upload-features article { border: 1px solid var(--card-line); border-radius: 10px; background: #fff; }
+.app-shell.unslop-workspace .rep-upload-features h3 { font-size: 13px; }
+.app-shell.unslop-workspace .rep-upload-features p { font-size: 12px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-upload-bottom b { border-radius: 4px; background: var(--accent-soft); color: var(--secondary-text); font-weight: 500; }
+.app-shell.unslop-workspace :is(.rep-chart-card, .rep-stat-stack section, .rep-report-sheet, .rep-template-grid article) { border: 1px solid var(--card-line) !important; border-radius: 10px !important; background: #fff !important; box-shadow: none !important; color: var(--ink); }
+.app-shell.unslop-workspace .rep-type-track i, .app-shell.unslop-workspace .rep-progress-track i { background: #262626 !important; }
+.app-shell.unslop-workspace .rep-type-track, .app-shell.unslop-workspace .rep-progress-track { background: var(--line) !important; }
+.app-shell.unslop-workspace .rep-scan-legend i.scanned { background: #262626; }
+.app-shell.unslop-workspace .rep-scan-legend i.unscanned { background: var(--strong-line); }
+.app-shell.unslop-workspace .rep-scan-legend i.stale { background: #b8905a; }
+.app-shell.unslop-workspace .rep-document-link > svg { color: var(--muted) !important; }
+.app-shell.unslop-workspace .rep-row-action button { color: var(--ink); }
+.app-shell.unslop-workspace .rep-export-toolbar > div > button[aria-pressed="true"] { background: #262626; color: #fff; }
+.app-shell.unslop-workspace .rep-export-list input[type="checkbox"] { accent-color: #262626; }
+.app-shell.unslop-workspace .rep-library-tabs button[aria-pressed="true"] { color: var(--ink); }
+.app-shell.unslop-workspace .rep-template-grid article.selected { border-color: #262626 !important; }
+.app-shell.unslop-workspace .rep-refresh { min-height: 32px; padding: 0 12px; border-radius: 8px; color: var(--secondary-text); }
+.app-shell.unslop-workspace .rep-refresh:hover:not(:disabled) { background: var(--raised); color: var(--ink); }
+.app-shell.unslop-workspace .rep-empty { padding: 36px 20px; color: var(--muted); }
+.app-shell.unslop-workspace .rep-empty h3 { font-size: 14px; font-weight: 600; color: var(--ink); }
+.app-shell.unslop-workspace .rep-empty p { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.app-shell.unslop-workspace .rep-empty button { margin: 8px 4px 0; padding: 6px 10px; border: 1px solid var(--strong-line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; }
+.app-shell.unslop-workspace .rep-report-notice { border: 1px solid var(--card-line); border-radius: 8px; background: var(--panel-bg); }
+.app-shell.unslop-workspace .rep-report-notice.warning { border-color: #ead9b5; background: #fff9ec; }
+.app-shell.unslop-workspace .rep-report-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: #262626; }
+.app-shell.unslop-workspace .rep-badge.neutral { color: var(--secondary-text); }
+
+/* ---------- K. Responsive (desktop window min 1060px) ---------- */
+@media (max-width: 1240px) {
+  .app-shell.unslop-workspace .rep-nav { width: 212px; }
+  .app-shell.unslop-workspace .rep-main { margin-left: 212px; }
+  .app-shell.unslop-workspace .workspace-grid, .app-shell.unslop-workspace .workspace-grid.review-collapsed { grid-template-columns: minmax(0, 1fr) 330px; }
+  .app-shell.unslop-workspace .rep-ribbon-search input { width: 80px; }
+}
+@media (max-width: 1100px) {
+  .app-shell.unslop-workspace .rep-nav { width: 200px; }
+  .app-shell.unslop-workspace .rep-main { margin-left: 200px; }
+  .app-shell.unslop-workspace .workspace-grid, .app-shell.unslop-workspace .workspace-grid.review-collapsed { grid-template-columns: minmax(0, 1fr) 300px; }
+  .app-shell.unslop-workspace .rep-ribbon { padding: 0 12px; gap: 8px; }
+  .app-shell.unslop-workspace .rep-editor-menu > button { padding: 0 8px; }
+  .app-shell.unslop-workspace .rep-global-search { width: 180px; }
+  .app-shell.unslop-workspace .welcome-layout { grid-template-columns: 1fr; max-width: 560px; }
+}

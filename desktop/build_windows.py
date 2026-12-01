@@ -36,6 +36,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-frontend", action="store_true",
                         help="Use an existing frontend/out export.")
+    parser.add_argument("--no-clean", action="store_true",
+                        help="Skip PyInstaller's cache cleaning (for sandboxes that block bulk deletes).")
     args = parser.parse_args()
     if os.name != "nt" or struct.calcsize("P") != 8:
         raise SystemExit("Use a 64-bit Python environment on Windows.")
@@ -71,7 +73,7 @@ def main() -> None:
     build = DESKTOP / "build"
     build.mkdir(parents=True, exist_ok=True)
     command = [
-        sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+        sys.executable, "-m", "PyInstaller", "--noconfirm",
         "--onefile", "--windowed", "--noupx", "--name", "研辩台",
         "--distpath", str(dist), "--workpath", str(build / "work"),
         "--specpath", str(build), "--paths", str(ROOT / "backend"),
@@ -103,6 +105,8 @@ def main() -> None:
         "--exclude-module", "tkinter",
         str(entry),
     ]
+    if not args.no_clean:
+        command[4:4] = ["--clean"]
     # Some complete Python distributions keep required CA policy data next to ssl.py.
     # Preserve that public runtime resource verbatim inside the frozen application.
     ca_policy = Path(ssl.__file__).with_name("codex-rejected-cas.pem")

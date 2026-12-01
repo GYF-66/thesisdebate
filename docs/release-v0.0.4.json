@@ -1,0 +1,50 @@
+{
+  "version": "v0.0.4",
+  "date": "2026-12-01",
+  "executable": {
+    "name": "ThesisDebate_0.0.4.exe",
+    "source_name": "研辩台.exe",
+    "bytes": 51037786,
+    "sha256": "a3c14a8e99fea03328a7b69a9c3c6cd4c6920438e6b7997b6dcbf1edb4b584c5"
+  },
+  "build": {
+    "python": "3.12.10 AMD64",
+    "pyinstaller": "6.22.3",
+    "pywebview": "6.2.1",
+    "pythonnet": "3.2.1",
+    "openai-agents": "0.25.0",
+    "frontend": "next export (webpack, NEXT_PUBLIC_API_BASE_URL='')",
+    "static_files": 104
+  },
+  "verified": {
+    "frontend_typecheck": true,
+    "frontend_production_build": true,
+    "exe_headless_start": true,
+    "exe_health_endpoint": "yanbian-format-api ok",
+    "codex_workbench_css_bundled": true,
+    "workbench_grid_rows": "editor 754px, right pane 754px, status bar pinned at viewport bottom",
+    "page_runtime_errors": 0,
+    "scan_produces_revision_cards": 5,
+    "screenshots": [
+      "docs/screenshots/overview-v0.0.4.png",
+      "docs/screenshots/workbench-v0.0.4.png"
+    ]
+  },
+  "design": {
+    "reference": "Codex desktop app: light grey sidebar, white workspace, black primary buttons, 1px dividers, 6-10px radius",
+    "layout": "fixed app shell: 232px navigation with document list / editor / 380px outline + revisions pane; each pane scrolls independently",
+    "ribbon": "single compact toolbar row"
+  },
+  "source_mapping": {
+    "frontend": "validated frontend files",
+    "backend": "v0.0.3 backend, unchanged",
+    "desktop": "build_windows.py gains --no-clean flag; main.py unchanged"
+  },
+  "limits": [
+    "Headless verification only; windowed pywebview launch not exercised in CI",
+    "Paid external model quality not tested"
+  ],
+  "source_branch": "release/v0.0.4",
+  "parent_commit": "d8c6c9d70e2a3b97222f5e99299242bf820d4ea0",
+  "main_branch_policy": "Publish the Codex-style desktop candidate on its own version branch; retain main and historical tags."
+}

@@ -2,7 +2,18 @@
 
 中文论文审查与修订工作台。导入文档，核对章节目录，运行格式检查，确认修改并导出。Windows 单文件内置页面、Python 和后端，本地编辑、格式检查与排版无需模型服务。
 
-[下载 Windows v0.0.3](https://github.com/GYF-66/thesisdebate/releases/tag/v0.0.3) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/GYF-66/thesisdebate/issues/new/choose) · [发布验证记录](docs/release-v0.0.3.json)
+[下载 Windows v0.0.4](https://github.com/GYF-66/thesisdebate/releases/tag/v0.0.4) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/GYF-66/thesisdebate/issues/new/choose) · [发布验证记录](docs/release-v0.0.4.json)
+
+## v0.0.4 更新
+
+- 界面重做为 Codex 桌面风格：浅灰侧栏、白色工作区、黑色主操作，灰阶配色，去掉彩色卡片与装饰。
+- 文档编辑页改为固定三栏：左侧任务导航（含文档列表）、中间编辑器、右侧文档结构与修订审查，各栏独立滚动，工具条与状态栏固定。
+- 两行 Word 式功能区压缩为单行工具条；文档目录移到右侧审查面板；修订建议卡改为原文／建议对照 + 接受／保留。
+- 其余页面同步灰阶化。功能与数据沿用 v0.0.3。
+
+![文档编辑三栏工作台](docs/screenshots/workbench-v0.0.4.png)
+
+![工作台总览](docs/screenshots/overview-v0.0.4.png)
 
 ## v0.0.3 更新
 
@@ -21,7 +32,7 @@
 
 ## 下载与开始使用
 
-1. 在 [v0.0.3 发布页](https://github.com/GYF-66/thesisdebate/releases/tag/v0.0.3) 下载 ThesisDebate_0.0.3.exe。
+1. 在 [v0.0.4 发布页](https://github.com/GYF-66/thesisdebate/releases/tag/v0.0.4) 下载 ThesisDebate_0.0.4.exe。
 2. 使用 Windows x64 和 Microsoft Edge WebView2 Runtime，双击启动，无需单独安装 Python 或 Node.js。
 3. 首次显示空白工作区。新建文档，或从「导入文档」选择 Markdown、TXT、DOCX、带文字层 PDF。
 4. 在「文档编辑」核对正文及左侧目录，运行格式扫描，逐项接受、保留或撤销建议。
@@ -33,7 +44,7 @@
 
 PowerShell 校验命令：
 
-    Get-FileHash -Algorithm SHA256 './ThesisDebate_0.0.3.exe'
+    Get-FileHash -Algorithm SHA256 './ThesisDebate_0.0.4.exe'
 
 ## 功能
 
@@ -66,7 +77,7 @@ PDF 识别结合中文章／节、多级编号、英文 Chapter／Section、真�
 
 ## 从源码运行
 
-发布以 **v0.0.3** 标签为准，内部包版本沿用开发标记。环境：Windows x64、Python 3.12、Node.js 24 与 npm。源码包对应当前提交；发布 EXE 来自已验证候选，仓库仅适配 frontend/ 资源路径和测试依赖清单。
+发布以 **v0.0.4** 标签为准，内部包版本沿用开发标记。环境：Windows x64、Python 3.12、Node.js 24 与 npm。源码包对应当前提交；发布 EXE 来自同一提交的 `desktop/build_windows.py` 构建。
 
 在项目根目录执行：
 
